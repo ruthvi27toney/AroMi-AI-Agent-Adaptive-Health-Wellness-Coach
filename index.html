@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AroMi AI Agent 🌿</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins', sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#0f172a,#020617);
+color:white;
+height:100vh;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+}
+
+/* Container */
+.container{
+width:90%;
+max-width:500px;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(15px);
+border-radius:20px;
+padding:20px;
+box-shadow:0 0 30px rgba(0,0,0,0.5);
+}
+
+/* Title */
+h1{
+text-align:center;
+font-size:24px;
+margin-bottom:5px;
+}
+
+.subtitle{
+text-align:center;
+font-size:13px;
+color:#94a3b8;
+margin-bottom:15px;
+}
+
+/* Chat Box */
+.chat-box{
+height:300px;
+overflow-y:auto;
+padding:10px;
+border-radius:10px;
+background:rgba(0,0,0,0.3);
+margin-bottom:10px;
+}
+
+.message{
+margin:8px 0;
+padding:10px;
+border-radius:10px;
+max-width:80%;
+}
+
+.user{
+background:#38bdf8;
+color:black;
+align-self:flex-end;
+margin-left:auto;
+}
+
+.bot{
+background:#1e293b;
+}
+
+/* Input */
+.input-area{
+display:flex;
+gap:10px;
+}
+
+input{
+flex:1;
+padding:10px;
+border:none;
+border-radius:10px;
+outline:none;
+background:#020617;
+color:white;
+}
+
+button{
+padding:10px 15px;
+border:none;
+border-radius:10px;
+background:#22c55e;
+color:white;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#16a34a;
+}
+
+/* Mood Buttons */
+.mood{
+display:flex;
+justify-content:space-around;
+margin-bottom:10px;
+}
+
+.mood button{
+background:#1e293b;
+}
+
+.mood button:hover{
+background:#334155;
+}
+
+.footer{
+text-align:center;
+font-size:11px;
+color:#64748b;
+margin-top:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🌿 AroMi AI</h1>
+<p class="subtitle">Your Adaptive Health & Wellness Coach</p>
+
+<div class="mood">
+<button onclick="setMood('happy')">😊</button>
+<button onclick="setMood('sad')">😔</button>
+<button onclick="setMood('stressed')">😩</button>
+<button onclick="setMood('tired')">😴</button>
+</div>
+
+<div class="chat-box" id="chatBox"></div>
+
+<div class="input-area">
+<input type="text" id="userInput" placeholder="Talk to AroMi...">
+<button onclick="sendMessage()">Send</button>
+</div>
+
+<p class="footer">Built with 💚 for wellness</p>
+
+</div>
+
+<script>
+
+let currentMood = "";
+
+/* Add message */
+function addMessage(text, sender){
+let chatBox = document.getElementById("chatBox");
+
+let msg = document.createElement("div");
+msg.classList.add("message", sender);
+msg.innerText = text;
+
+chatBox.appendChild(msg);
+chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+/* Mood selection */
+function setMood(mood){
+currentMood = mood;
+
+let response = "";
+
+if(mood === "happy"){
+response = "That's amazing! 😊 Keep spreading positivity. Maybe go for a walk or share your happiness!";
+}
+else if(mood === "sad"){
+response = "I'm here for you 💙 Try listening to music or talking to a friend. You're not alone.";
+}
+else if(mood === "stressed"){
+response = "Take a deep breath 🌿 Try 4-7-8 breathing or a short break. You got this!";
+}
+else if(mood === "tired"){
+response = "Rest is important 😴 Drink water and take a short nap if possible!";
+}
+
+addMessage(response, "bot");
+}
+
+/* AI Response Logic */
+function getAIResponse(input){
+
+input = input.toLowerCase();
+
+if(input.includes("diet")){
+return "Eat balanced meals 🥗 Include proteins, fruits, and drink plenty of water.";
+}
+else if(input.includes("exercise")){
+return "Try 20–30 mins of daily exercise 🏃‍♀️ Even walking helps a lot!";
+}
+else if(input.includes("sleep")){
+return "Aim for 7-8 hours of sleep 🌙 Avoid screens before bed.";
+}
+else if(input.includes("stress")){
+return "Meditation and breathing exercises help reduce stress 🌿";
+}
+else if(input.includes("hello") || input.includes("hi")){
+return "Hello! I'm AroMi 🌿 How are you feeling today?";
+}
+else{
+return "I'm here to support your wellness 💚 Tell me more about how you're feeling.";
+}
+
+}
+
+/* Send message */
+function sendMessage(){
+
+let input = document.getElementById("userInput");
+let text = input.value.trim();
+
+if(text === "") return;
+
+addMessage(text, "user");
+
+setTimeout(()=>{
+let response = getAIResponse(text);
+addMessage(response, "bot");
+},500);
+
+input.value = "";
+}
+
+/* Enter key */
+document.getElementById("userInput")
+.addEventListener("keypress", function(e){
+if(e.key === "Enter"){
+sendMessage();
+}
+});
+
+/* Welcome Message */
+window.onload = function(){
+addMessage("Hi! I'm AroMi 🌿 Your wellness companion. How are you feeling today?", "bot");
+}
+
+</script>
+
+</body>
+</html>
